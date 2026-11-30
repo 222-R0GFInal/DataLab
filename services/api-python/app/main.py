@@ -9,6 +9,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from .api_analytics import router as analytics_router
 from .api_auth import me_router, router as auth_router
 from .api_config import router as config_router
 from .api_runs import router as runs_router
@@ -71,6 +72,7 @@ app.include_router(auth_router)
 app.include_router(me_router)
 app.include_router(config_router)
 app.include_router(runs_router)
+app.include_router(analytics_router)
 
 
 def main() -> None:

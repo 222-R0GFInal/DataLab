@@ -96,6 +96,7 @@ def execute_query(
     config: dict[str, Any],
     sql: str,
     limit: int | None = None,
+    raw: bool = False,
 ) -> dict[str, Any]:
     guarded = validate_readonly_sql(sql, limit)
     started = time.perf_counter()
@@ -112,7 +113,11 @@ def execute_query(
     columns = list(rows[0].keys()) if rows else []
     data = [
         {
-            col: (str(row[col])[:MAX_CELL_CHARS] if row[col] is not None else None)
+            col: (
+                row[col]
+                if raw
+                else (str(row[col])[:MAX_CELL_CHARS] if row[col] is not None else None)
+            )
             for col in columns
         }
         for row in rows

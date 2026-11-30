@@ -9,6 +9,12 @@ import {
   resolveStackRuntimeConfig,
   webProcessEnvironment,
 } from "./stack-runtime-config.mjs";
+import {
+  pythonApiEnabled,
+  resolvePythonApiRuntime,
+  spawnPythonApi,
+  waitForPythonApi,
+} from "./python-api-supervisor.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -56,11 +62,25 @@ export async function runStack({ mode, args = [] }) {
     children.push(spawnProcess("DataFoundry Web", "npm", command, webEnv));
   }
 
+  const pythonRuntime =
+    pythonApiEnabled(process.env) && startApi ? resolvePythonApiRuntime(root, process.env) : undefined;
+  if (pythonRuntime) {
+    children.push(spawnPythonApi({ root, runtime: pythonRuntime, env: process.env }));
+  }
+
   if (children.length === 0) {
     throw new Error("Nothing to start. Use --api and/or --web.");
   }
 
   console.log(formatStackEndpoints(runtimeConfig, { startApi, startWeb }));
+  if (pythonRuntime) {
+    const ready = await waitForPythonApi(pythonRuntime);
+    console.log(
+      ready
+        ? `[stack] Python API ready at ${pythonRuntime.healthUrl}`
+        : `[stack] Python API did not become ready at ${pythonRuntime.healthUrl} (continuing)`,
+    );
+  }
   let shuttingDown = false;
   const shutdown = (signal) => {
     if (shuttingDown) return;

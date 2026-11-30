@@ -60,6 +60,60 @@ cd services/api-python
 | GET | `/api/v1/runs/{id}` | 运行详情 + SQL 审计 |
 | GET | `/api/v1/audit/sql` | 审计流水 |
 
+## 融入运行时（与 Node 栈共存）
+
+Python 服务是**可选侧车**，不替换也不阻塞现有 TypeScript 栈：
+
+```bash
+# .env
+PY_API_ENABLED=1
+PY_API_PORT=8790
+METADATA_DB_PATH=storage/metadata/py-workbench.sqlite
+```
+
+`npm run start` 会：
+
+1. 拉起 Node API（:8787）与 Web（:3000）——行为不变
+2. 检测到 `PY_API_ENABLED=1` 后追加拉起 Python 服务，自动探测 `.venv` 解释器
+3. 轮询 `/health` 最多 30 秒并打印就绪地址
+4. 任一进程退出时统一向下游发送信号，避免孤儿进程
+
+设计约束：
+
+| 关注点 | 做法 | 原因 |
+| --- | --- | --- |
+| 端口 | 独立 `PY_API_PORT`，默认 8790 | 不与 Node API 抢端口 |
+| 元数据库 | 独立 `py-workbench.sqlite` | 两边表名重叠，共库会互相破坏 schema |
+| 前端复用 | `API_PROXY_TARGET=http://127.0.0.1:8790` | 现有 Next UI 直接指向 Python 服务即可试用 |
+| 进程模型 | sidecar，非 worker | 保持单一职责，便于独立升级/重启 |
+| 打包 | 桌面壳用 PyInstaller/Nuitka 单文件 | 与 Rust/Go 壳的 sidecar 方案一致 |
+
+## Python 生态能力
+
+| 能力 | 依赖 | 状态 |
+| --- | --- | --- |
+| 表格分析（groupby/pivot/清洗） | pandas + numpy | ✅ 已接入 `/api/v1/analytics/run` |
+| 统计与预测（回归、季节性、异常检测） | statsmodels / scikit-learn | 规划中 |
+| 语义检索（知识库向量化） | sentence-transformers + sqlite-vec/FAISS | 规划中 |
+| 多引擎 SQL | SQLAlchemy + duckdb | 规划中 |
+| 长任务队列 | arq（Redis 可选） | 规划中 |
+
+`/api/v1/analytics/run` 的工作方式：先执行只读 SQL 取数（保留原生类型），再在**子进程**中把结果装载成 DataFrame 执行用户代码，超时默认 30 秒，stdout 截断 20k 字符。示例：
+
+```json
+{
+  "datasourceId": "dtc-growth-demo",
+  "sql": "SELECT channel, COUNT(*) AS orders, SUM(gross_revenue) AS revenue FROM orders GROUP BY channel",
+  "code": "result = df.assign(share=(df['revenue'] / df['revenue'].sum()).round(3))"
+}
+```
+
+返回：
+
+```json
+{"stdout": "   channel  orders   revenue  share\n0     ebay     265  23617.44  0.299...", "rowCount": 4}
+```
+
 ## 安全边界
 
 - **只读 SQL**：`sqlglot` 解析 AST，仅允许单条 `SELECT/WITH`，命中写关键字或 DML/DDL 节点直接拒绝。

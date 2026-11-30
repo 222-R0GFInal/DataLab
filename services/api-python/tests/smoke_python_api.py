@@ -86,6 +86,19 @@ def main() -> int:
     result = expect(client.post("/api/v1/sql/execute", json={"datasourceId": datasource_id, "sql": sql}), "sql execute")
     print(f"     rows = {result['rowCount']} in {result['durationMs']}ms")
 
+    analytics = expect(
+        client.post(
+            "/api/v1/analytics/run",
+            json={
+                "datasourceId": datasource_id,
+                "sql": sql,
+                "code": "result = df.assign(share=(df['revenue'] / df['revenue'].sum()).round(3))",
+            },
+        ),
+        "analytics run (pandas)",
+    )
+    print(f"     pandas output: {analytics['stdout'].splitlines()[:2]}")
+
     rejected = client.post(
         "/api/v1/sql/execute",
         json={"datasourceId": datasource_id, "sql": "DELETE FROM orders"},
