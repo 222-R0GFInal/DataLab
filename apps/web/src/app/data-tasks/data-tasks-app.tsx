@@ -2714,7 +2714,7 @@ function ToolResultMissingCard({ name }: { name: string }) {
          tool observation has not reached the frontend thread. If the right-side Trace already has SQL audit or step
          status, this usually means the AG-UI{" "}
         <code className="text-[11px]">TOOL_CALL_RESULT</code>{" "}
-         terminal event is missing. Refresh and retry, or inspect the dataFoundry runtime bridge.
+         terminal event is missing. Refresh and retry, or inspect the DataLab runtime bridge.
       </p>
     </div>
   );

@@ -1,4 +1,6 @@
-<h1 align="center">DataFoundry</h1>
+<h1 align="center">DataLab</h1>
+
+DataLab builds on [DataFoundry](https://github.com/datagallery-lab/datafoundry) and adds an optional FastAPI backend, pandas analytics, and the DataLab name in the web workbench. See [LICENSE](LICENSE) for the Apache 2.0 license and upstream attribution.
 
 <p align="center">
   An enterprise-grade Data Agent workbench — it reads business definitions through unified semantics, runs complex multi-table, multi-step analysis inside read-only boundaries,<br />
@@ -78,8 +80,7 @@ Formal mode has two paths (do **not** run `npm run dev`). Docker / Compose is no
 `./deploy.sh` generates configuration, installs dependencies, builds (Web, API, and TUI), and starts Web + API as a detached background process — closing the terminal does not stop the stack. The TUI is built and ready but is a foreground client: start it in another terminal with `./deploy.sh tui` (or `npm run start:tui`); it does **not** stay running with the stack. DataLink is an **external** component (not started by deploy) — connect it later via MCP in the Web UI if needed. No model key is required during deploy — create and enable a model profile in the Web UI after login. Does **not** support native Windows / macOS.
 
 ```bash
-git clone https://github.com/datagallery-lab/datafoundry.git
-cd datafoundry
+# Run from your local datalab checkout.
 ./deploy.sh
 ```
 
@@ -107,8 +108,7 @@ Open `http://127.0.0.1:3000/login`, register or sign in, create an OpenAI-compat
 On native Windows, macOS, or other non-Ubuntu/Debian hosts, use manual npm. Install and run in the same environment; on Windows, do not share `node_modules` between Windows and WSL.
 
 ```bash
-git clone https://github.com/datagallery-lab/datafoundry.git
-cd datafoundry
+# Run from your local datalab checkout.
 npm install
 cp .env.example .env
 cp apps/web/.env.example apps/web/.env.local
