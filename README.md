@@ -4,6 +4,20 @@ DataLab 是一个可自托管的 AI 数据分析工作台。用自然语言提�
 
 [业务演示](#业务演示) · [快速开始](#快速开始) · [技术栈](#技术栈) · [支持的数据源](docs/zh/reference/supported-datasources.md) · [项目文档](#项目文档)
 
+<p align="center">
+  <img alt="Next.js 15" height="24" src="https://img.shields.io/badge/Next.js-15-171717?style=flat&amp;logo=nextdotjs&amp;logoColor=white" />
+  <img alt="React 19" height="24" src="https://img.shields.io/badge/React-19-087E9B?style=flat&amp;logo=react&amp;logoColor=61DAFB" />
+  <img alt="TypeScript 5" height="24" src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat&amp;logo=typescript&amp;logoColor=white" />
+  <img alt="Node.js 22 或以上" height="24" src="https://img.shields.io/badge/Node.js-22%2B-43853D?style=flat&amp;logo=nodedotjs&amp;logoColor=8CC84B" />
+  <img alt="Tailwind CSS 4" height="24" src="https://img.shields.io/badge/Tailwind%20CSS-4-007D9C?style=flat&amp;logo=tailwindcss&amp;logoColor=38BDF8" />
+  <br />
+  <img alt="SQLite" height="24" src="https://img.shields.io/badge/SQLite-176794?style=flat&amp;logo=sqlite&amp;logoColor=white" />
+  <img alt="DuckDB" height="24" src="https://img.shields.io/badge/DuckDB-FFF000?style=flat&amp;logo=duckdb&amp;logoColor=black" />
+  <img alt="Python" height="24" src="https://img.shields.io/badge/Python-3776AB?style=flat&amp;logo=python&amp;logoColor=white" />
+  <img alt="FastAPI 0.115" height="24" src="https://img.shields.io/badge/FastAPI-0.115-007C70?style=flat&amp;logo=fastapi&amp;logoColor=white" />
+  <img alt="pandas 2.2" height="24" src="https://img.shields.io/badge/pandas-2.2-150458?style=flat&amp;logo=pandas&amp;logoColor=white" />
+</p>
+
 ## 业务演示
 
 用一段完整操作看看 DataLab 怎么做网店退款排查。演示保留左侧工作区、中间对话和右侧控制台，录下新建任务、填写问题、查看表结构与只读查询、核对结果的过程。等待时间已剪短。
@@ -11,8 +25,6 @@ DataLab 是一个可自托管的 AI 数据分析工作台。用自然语言提�
 > 我是网店运营，想先弄清退的钱主要出在哪个渠道。用全部示例订单比较退款最多的两个渠道。请列商品名、退款金额和订单数，最后用一句大白话告诉我先查哪笔退款。退款原因请以记录为准。
 
 [![DataLab 全页操作演示，展示退款提问、工具追踪、查询详情和业务结果](docs/assets/readme/datalab-refunds-walkthrough.gif)](docs/assets/readme/datalab-refunds-walkthrough.mp4)
-
-[下载完整 MP4 演示（约 42 秒）](docs/assets/readme/datalab-refunds-walkthrough.mp4)
 
 在内置示例的 32 笔订单中，天猫「修护护肤套装」退款 399 元，抖音「高浓度精华 A」退款 299 元，各涉及一笔订单。可以先查天猫这笔退款工单。控制台的「追踪」和「详情」会展示 DataLab 为得出结论实际调用了哪些工具。
 
