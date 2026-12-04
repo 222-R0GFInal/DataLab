@@ -6,15 +6,15 @@ DataLab 是一个可自托管的 AI 数据分析工作台。用自然语言提�
 
 ## 业务演示
 
-想知道网店哪个渠道卖得最好，可以直接问 DataLab。
+用一段完整操作看看 DataLab 怎么做网店退款排查。演示保留左侧工作区、中间对话和右侧控制台，录下新建任务、填写问题、查看表结构与只读查询、核对结果的过程。等待时间已剪短。
 
-> 看一下示例网店，扣掉折扣和退款后，成交金额最高的三个渠道是哪些？用大白话告诉我今天值得先看什么。
+> 我是网店运营，想先弄清退的钱主要出在哪个渠道。用全部示例订单比较退款最多的两个渠道。请列商品名、退款金额和订单数，最后用一句大白话告诉我先查哪笔退款。退款原因请以记录为准。
 
-[![DataLab 网店销售渠道分析演示，展示业务提问与实际回答](docs/assets/readme/datalab-sales-demo.gif)](docs/assets/readme/datalab-sales-demo.mp4)
+[![DataLab 全页操作演示，展示退款提问、工具追踪、查询详情和业务结果](docs/assets/readme/datalab-refunds-walkthrough.gif)](docs/assets/readme/datalab-refunds-walkthrough.mp4)
 
-[播放或下载 MP4 演示](docs/assets/readme/datalab-sales-demo.mp4)
+[下载完整 MP4 演示（约 42 秒）](docs/assets/readme/datalab-refunds-walkthrough.mp4)
 
-演示使用内置示例订单。扣除折扣和退款后，抖音为 3,014 元，小红书为 2,829 元，天猫为 1,395 元。前两名只差 185 元，可以接着问「抖音和小红书，哪个渠道退的钱更多？」
+在内置示例的 32 笔订单中，天猫「修护护肤套装」退款 399 元，抖音「高浓度精华 A」退款 299 元，各涉及一笔订单。可以先查天猫这笔退款工单。控制台的「追踪」和「详情」会展示 DataLab 为得出结论实际调用了哪些工具。
 
 ## 核心能力
 
