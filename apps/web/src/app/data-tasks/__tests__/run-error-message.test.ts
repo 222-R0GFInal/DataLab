@@ -1,11 +1,20 @@
 import { describe, expect, it } from "vitest";
 
 import { formatRunErrorMessage } from "../run-error-message";
+import { createTranslator } from "../../../i18n/translate";
 
 describe("formatRunErrorMessage", () => {
   it("explains RUN_TIMEOUT with seconds and guidance", () => {
     expect(formatRunErrorMessage("RUN_TIMEOUT:60000")).toContain("60s");
     expect(formatRunErrorMessage("RUN_TIMEOUT:60000")).toContain("Timeout (ms)");
+  });
+
+  it("localizes wrapped and previously formatted timeout errors in the chat", () => {
+    const t = createTranslator("zh-CN");
+    const expected = "这次分析超过 60 秒，已停止。可以缩小问题范围后重试。";
+
+    expect(formatRunErrorMessage("Error: RUN_TIMEOUT:60000", t)).toBe(expected);
+    expect(formatRunErrorMessage(formatRunErrorMessage("RUN_TIMEOUT:60000"), t)).toBe(expected);
   });
 
   it("explains missing model provider configuration", () => {

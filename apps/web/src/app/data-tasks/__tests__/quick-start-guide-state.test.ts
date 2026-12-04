@@ -258,7 +258,7 @@ describe("quick start guide state", () => {
       t: tZh,
     });
 
-    expect(query.body).toContain("查询最近 30 天的订单总量，按日期分组");
+    expect(query.body).toContain("按天列出数据里最近七天的订单数，告诉我哪天订单最多。");
     expect(query.cta).toBe("使用此查询");
   });
 });

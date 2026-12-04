@@ -36,6 +36,7 @@ import { useDataTaskChatInputBindings } from "./DataTaskChatInputBindingsContext
 import type { ChatSession, WorkspaceConfigStore } from "../../data-task-state";
 import type { QueuedChatPrompt } from "./queued-chat-runs";
 import { createChatTextareaKeyDownCaptureHandler } from "../../chat-textarea-submit";
+import { formatRunErrorMessage } from "../../run-error-message";
 
 type DataTaskChatInputProps = CopilotChatInputProps & {
   llmOptions: WorkspaceConfigItem[];
@@ -382,7 +383,7 @@ function DataTaskChatInputLayout({
             data-testid="chat-submit-error"
             className="pointer-events-auto mb-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs leading-5 text-rose-700"
           >
-            {submitError}
+            {formatRunErrorMessage(submitError, t)}
           </div>
         ) : null}
         <div

@@ -1,13 +1,22 @@
+import type { TranslateFn } from "../../i18n/types";
+
 /** Map backend run failure codes to user-facing copy. */
-export function formatRunErrorMessage(message?: string): string {
+export function formatRunErrorMessage(message?: string, t?: TranslateFn): string {
   if (!message?.trim()) {
     return "Agent run failed";
   }
   const trimmed = message.trim();
-  const timeoutMatch = /^RUN_TIMEOUT:(\d+)$/u.exec(trimmed);
+  const timeoutMatch = /^(?:Error:\s*)?RUN_TIMEOUT:(\d+)$/u.exec(trimmed);
   if (timeoutMatch) {
     const seconds = Math.round(Number(timeoutMatch[1]) / 1000);
-    return `Run timed out after ${seconds}s. Deep analysis often needs several minutes — increase the LLM profile "Timeout (ms)" (try 300000–600000).`;
+    return t
+      ? t("chatInput.runTimedOut", { seconds })
+      : `Run timed out after ${seconds}s. Deep analysis often needs several minutes — increase the LLM profile "Timeout (ms)" (try 300000–600000).`;
+  }
+  // Live state can contain the English timeout description from the reducer.
+  const formattedTimeout = /^Run timed out after (\d+)s\./u.exec(trimmed);
+  if (t && formattedTimeout) {
+    return t("chatInput.runTimedOut", { seconds: Number(formattedTimeout[1]) });
   }
   if (trimmed === "RUN_CANCELLED") {
     return "Run was cancelled.";

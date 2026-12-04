@@ -47,19 +47,19 @@ export function DataTaskWelcomeScreen({
   const t = useT();
   const examplePrompts = [
     {
-      title: t("welcome.inspectSchema"),
-      description: t("welcome.inspectSchemaDesc"),
-      prompt: t("welcome.inspectSchemaPrompt"),
-    },
-    {
-      title: t("welcome.runSql"),
-      description: t("welcome.runSqlDesc"),
-      prompt: t("welcome.runSqlPrompt"),
+      title: t("welcome.channelSales"),
+      description: t("welcome.channelSalesDesc"),
+      prompt: t("welcome.channelSalesPrompt"),
     },
     {
       title: t("welcome.analyzeTrends"),
       description: t("welcome.analyzeTrendsDesc"),
       prompt: t("welcome.analyzeTrendsPrompt"),
+    },
+    {
+      title: t("welcome.productRefunds"),
+      description: t("welcome.productRefundsDesc"),
+      prompt: t("welcome.productRefundsPrompt"),
     },
   ] as const;
 
@@ -77,10 +77,10 @@ export function DataTaskWelcomeScreen({
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         <span className={chipClass}>
           <SparkIcon className="h-3.5 w-3.5 text-muted-light" />
-          {t("welcome.chipSql")}
+          {t("welcome.chipResult")}
         </span>
-        <span className={chipClass}>{t("welcome.chipSchema")}</span>
-        <span className={chipClass}>{t("welcome.chipTrace")}</span>
+        <span className={chipClass}>{t("welcome.chipMethod")}</span>
+        <span className={chipClass}>{t("welcome.chipFollowUp")}</span>
       </div>
       <div className="mt-8 grid w-full max-w-lg gap-3">
         {examplePrompts.map((item) => (
@@ -102,8 +102,8 @@ export function DataTaskWelcomeScreen({
                 </span>
               ) : null}
             </div>
-            <p className="mt-2 font-mono text-[11px] leading-5 text-muted">
-              "{item.prompt}"
+            <p className="mt-2 text-xs leading-5 text-muted">
+              {item.prompt}
             </p>
           </button>
         ))}
